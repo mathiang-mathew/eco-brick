@@ -1,0 +1,1315 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eco-Brick Product Demo | EcoLife Action</title>
+    <!-- Google Fonts: Quicksand & Nunito -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              eco: {
+                dark: "#1B3B18",
+                forest: "#2E5A27",
+                mid: "#3D7334",
+                light: "#F2F5EE",
+                tint: "#E4ECD9",
+                gold: "#F2A900",
+                goldHover: "#D99600",
+                ink: "#172615",
+              },
+            },
+            fontFamily: {
+              display: ["Quicksand", "sans-serif"],
+              body: ["Nunito", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      /* Custom animations for the manufacturing pipeline simulator */
+      @keyframes floatParticle {
+        0%,
+        100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-10px) rotate(8deg);
+        }
+      }
+      @keyframes spinMixer {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes pressDown {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(22px);
+        }
+      }
+      @keyframes pulseGlow {
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 rgba(242, 169, 0, 0.55);
+        }
+        50% {
+          box-shadow: 0 0 0 12px rgba(242, 169, 0, 0);
+        }
+      }
+
+      .anim-float {
+        animation: floatParticle 2.2s ease-in-out infinite;
+      }
+      .anim-spin {
+        animation: spinMixer 1.6s linear infinite;
+      }
+      .anim-press {
+        animation: pressDown 1.4s ease-in-out infinite;
+      }
+      .pulse-gold {
+        animation: pulseGlow 2s infinite;
+      }
+
+      /* Custom range slider styling */
+      input[type="range"].eco-slider {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 100%;
+        height: 10px;
+        border-radius: 999px;
+        background: #d6e2c8;
+        outline: none;
+      }
+      input[type="range"].eco-slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: #2e5a27;
+        border: 3px solid #f2a900;
+        cursor: pointer;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+        transition: transform 0.15s ease;
+      }
+      input[type="range"].eco-slider::-webkit-slider-thumb:hover {
+        transform: scale(1.12);
+      }
+    </style>
+  </head>
+  <body
+    class="bg-eco-light text-eco-ink font-body antialiased selection:bg-eco-gold selection:text-eco-dark"
+  >
+    <!-- Top Navigation Header -->
+    <header
+      class="bg-gradient-to-r from-eco-dark via-eco-forest to-eco-dark text-white shadow-lg sticky top-0 z-30"
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4"
+      >
+        <div class="flex items-center gap-3">
+          <!-- Custom SVG Eco-Brick Logo -->
+          <div
+            class="w-11 h-11 rounded-xl bg-eco-gold text-eco-dark flex items-center justify-center shadow-md shrink-0"
+          >
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M3 6.5L12 2l9 4.5v11L12 22l-9-4.5v-11zm9 2.3L6.2 6 12 3.2 17.8 6 12 8.8zm-7 1.9v5.6l6 3v-5.6l-6-3zm14 0l-6 3v5.6l6-3v-5.6z"
+              />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1
+                class="font-display font-bold text-xl sm:text-2xl tracking-tight"
+              >
+                Eco-Brick
+              </h1>
+              <span
+                class="text-xs font-extrabold uppercase tracking-wider bg-white/15 text-eco-gold px-2.5 py-0.5 rounded-full"
+              >
+                Product Demo
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-eco-tint/90 font-semibold">
+              EcoLife Action • Build Green, Build Better
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <span
+            class="hidden sm:inline-flex items-center gap-2 text-xs font-bold bg-eco-dark/70 border border-white/15 px-3.5 py-2 rounded-full"
+          >
+            <span
+              class="w-2.5 h-2.5 rounded-full bg-eco-gold pulse-gold"
+            ></span>
+            Interactive Pilot Plant v2.4
+          </span>
+          <button
+            id="headerRunBtn"
+            class="bg-eco-gold hover:bg-eco-goldHover text-eco-dark font-extrabold text-sm px-4 py-2.5 rounded-xl shadow transition flex items-center gap-2 cursor-pointer"
+          >
+            <i class="fa-solid fa-play"></i>
+            <span>Play Full Demo</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+      <!-- SECTION 1: Interactive 3-Step Manufacturing Pipeline Simulator -->
+      <section
+        class="bg-white rounded-2xl shadow-sm border border-eco-tint p-5 sm:p-8"
+      >
+        <div
+          class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-eco-tint"
+        >
+          <div>
+            <span
+              class="text-xs font-extrabold uppercase tracking-widest text-eco-forest bg-eco-tint px-3 py-1 rounded-full"
+            >
+              Live Process Simulation
+            </span>
+            <h2
+              class="font-display font-bold text-2xl sm:text-3xl text-eco-dark mt-2"
+            >
+              3-Step Eco-Brick Manufacturing Pipeline
+            </h2>
+            <p class="text-sm sm:text-base text-gray-600 mt-1">
+              Select any manufacturing stage below or run the full automated
+              production sequence.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button
+              id="playFullDemoBtn"
+              class="bg-eco-forest hover:bg-eco-dark text-white font-bold text-sm px-5 py-3 rounded-xl shadow transition flex items-center gap-2 cursor-pointer"
+            >
+              <i class="fa-solid fa-circle-play text-eco-gold"></i>
+              <span>Play Full Demo</span>
+            </button>
+            <button
+              id="resetDemoBtn"
+              class="bg-eco-light hover:bg-eco-tint text-eco-dark font-bold text-sm px-4 py-3 rounded-xl border border-eco-tint transition cursor-pointer"
+            >
+              <i class="fa-solid fa-rotate-left mr-1"></i> Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Step Selector Tabs -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
+          <button
+            type="button"
+            data-step="0"
+            class="step-card text-left p-5 rounded-2xl border-2 transition-all cursor-pointer bg-eco-gold border-eco-gold text-eco-dark shadow-md"
+          >
+            <div class="flex items-center justify-between mb-1">
+              <span
+                class="text-xs font-extrabold uppercase tracking-wider opacity-80"
+                >Step 01</span
+              >
+              <i class="fa-solid fa-recycle text-lg"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl">Plastic Collection</h3>
+            <p class="text-sm font-semibold opacity-90 mt-1">
+              Local urban waste sorting of HDPE, LDPE &amp; PP plastics.
+            </p>
+          </button>
+
+          <button
+            type="button"
+            data-step="1"
+            class="step-card text-left p-5 rounded-2xl border-2 transition-all cursor-pointer bg-eco-light border-eco-tint text-eco-dark hover:border-eco-gold"
+          >
+            <div class="flex items-center justify-between mb-1">
+              <span
+                class="text-xs font-extrabold uppercase tracking-wider text-eco-forest"
+                >Step 02</span
+              >
+              <i
+                class="fa-solid fa-fire-flame-curved text-lg text-eco-forest"
+              ></i>
+            </div>
+            <h3 class="font-display font-bold text-xl">Thermal Fusion</h3>
+            <p class="text-sm text-gray-600 mt-1">
+              Melting sorted plastic at 220°C &amp; mixing with sand (30:70).
+            </p>
+          </button>
+
+          <button
+            type="button"
+            data-step="2"
+            class="step-card text-left p-5 rounded-2xl border-2 transition-all cursor-pointer bg-eco-light border-eco-tint text-eco-dark hover:border-eco-gold"
+          >
+            <div class="flex items-center justify-between mb-1">
+              <span
+                class="text-xs font-extrabold uppercase tracking-wider text-eco-forest"
+                >Step 03</span
+              >
+              <i class="fa-solid fa-compress text-lg text-eco-forest"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl">Hydraulic Molding</h3>
+            <p class="text-sm text-gray-600 mt-1">
+              20-ton compression molding into interlocking pavers.
+            </p>
+          </button>
+        </div>
+
+        <!-- Active Stage Simulation Console -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Left: Live Visual Stage Chamber -->
+          <div
+            class="lg:col-span-7 bg-gradient-to-br from-eco-dark to-eco-forest text-white rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden"
+          >
+            <!-- Top Telemetry Strip -->
+            <div class="flex flex-wrap items-center justify-between gap-2 z-10">
+              <span
+                id="stageBadge"
+                class="bg-eco-gold text-eco-dark font-extrabold text-xs uppercase tracking-wider px-3 py-1 rounded-lg"
+              >
+                STAGE 1 OF 3 • SORTING &amp; SHREDDING
+              </span>
+              <span
+                id="statusPill"
+                class="bg-white/15 text-white font-bold text-xs px-3 py-1 rounded-full flex items-center gap-1.5"
+              >
+                <span class="w-2 h-2 rounded-full bg-eco-gold"></span>
+                <span id="statusText">Standby — Ready to Run</span>
+              </span>
+            </div>
+
+            <!-- Dynamic Visual Animation Box -->
+            <div
+              id="visualStageBox"
+              class="my-6 bg-black/25 border border-white/15 rounded-2xl p-6 min-h-[230px] flex flex-col items-center justify-center text-center relative"
+            >
+              <!-- Step 1 Visual -->
+              <div
+                id="visualStep0"
+                class="stage-visual w-full flex flex-col items-center"
+              >
+                <div class="flex items-center justify-center gap-4 mb-4">
+                  <div
+                    id="s1Icon1"
+                    class="w-14 h-14 rounded-2xl bg-eco-gold/20 border border-eco-gold text-eco-gold flex items-center justify-center text-2xl"
+                  >
+                    <i class="fa-solid fa-bottle-water"></i>
+                  </div>
+                  <i class="fa-solid fa-arrow-right text-eco-gold/70"></i>
+                  <div
+                    id="s1Icon2"
+                    class="w-16 h-16 rounded-2xl bg-eco-gold text-eco-dark flex items-center justify-center text-3xl shadow-lg"
+                  >
+                    <i class="fa-solid fa-recycle"></i>
+                  </div>
+                  <i class="fa-solid fa-arrow-right text-eco-gold/70"></i>
+                  <div
+                    id="s1Icon3"
+                    class="w-14 h-14 rounded-2xl bg-eco-gold/20 border border-eco-gold text-eco-gold flex items-center justify-center text-2xl"
+                  >
+                    <i class="fa-solid fa-braille"></i>
+                  </div>
+                </div>
+                <p class="font-display font-bold text-lg text-white">
+                  HDPE / LDPE / PP Optical &amp; Manual Sorting
+                </p>
+                <p class="text-xs sm:text-sm text-eco-tint/85 max-w-md mt-1">
+                  Removes PVC/PET contaminants, washes grit, and shreds clean
+                  polymer into uniform 8mm flakes.
+                </p>
+              </div>
+
+              <!-- Step 2 Visual -->
+              <div
+                id="visualStep1"
+                class="stage-visual hidden w-full flex flex-col items-center"
+              >
+                <div class="flex items-center justify-center gap-5 mb-4">
+                  <div class="text-center">
+                    <span
+                      class="block text-xs uppercase font-bold text-eco-gold"
+                      >30% Polymer</span
+                    >
+                    <div
+                      class="w-14 h-14 mt-1 rounded-2xl bg-eco-gold/20 border border-eco-gold text-eco-gold flex items-center justify-center text-2xl mx-auto"
+                    >
+                      <i class="fa-solid fa-fire-flame-curved"></i>
+                    </div>
+                  </div>
+                  <div
+                    id="s2Mixer"
+                    class="w-20 h-20 rounded-full bg-eco-gold text-eco-dark flex items-center justify-center text-3xl shadow-xl border-4 border-white/30"
+                  >
+                    <i class="fa-solid fa-fan"></i>
+                  </div>
+                  <div class="text-center">
+                    <span
+                      class="block text-xs uppercase font-bold text-eco-gold"
+                      >70% Sand</span
+                    >
+                    <div
+                      class="w-14 h-14 mt-1 rounded-2xl bg-eco-gold/20 border border-eco-gold text-eco-gold flex items-center justify-center text-2xl mx-auto"
+                    >
+                      <i class="fa-solid fa-mound"></i>
+                    </div>
+                  </div>
+                </div>
+                <p class="font-display font-bold text-lg text-white">
+                  Closed-Loop Thermal Extrusion at 220°C
+                </p>
+                <p class="text-xs sm:text-sm text-eco-tint/85 max-w-md mt-1">
+                  Melted below combustion threshold (zero toxic dioxins) and
+                  homogeneously blended with dried river/quarry sand.
+                </p>
+              </div>
+
+              <!-- Step 3 Visual -->
+              <div
+                id="visualStep2"
+                class="stage-visual hidden w-full flex flex-col items-center"
+              >
+                <div class="flex flex-col items-center mb-3">
+                  <div
+                    id="s3Ram"
+                    class="px-6 py-2 rounded-t-xl bg-eco-gold text-eco-dark font-extrabold text-xs uppercase tracking-wider shadow"
+                  >
+                    <i class="fa-solid fa-arrow-down mr-1"></i> 20-Ton Hydraulic
+                    Ram
+                  </div>
+                  <div
+                    class="w-44 h-14 mt-6 rounded-xl bg-white/15 border-2 border-eco-gold flex items-center justify-center gap-2"
+                  >
+                    <i class="fa-solid fa-cubes text-eco-gold text-2xl"></i>
+                    <span class="font-display font-bold text-sm"
+                      >Interlocking Paver</span
+                    >
+                  </div>
+                </div>
+                <p class="font-display font-bold text-lg text-white">
+                  High-Density Compression &amp; Rapid Cooling
+                </p>
+                <p class="text-xs sm:text-sm text-eco-tint/85 max-w-md mt-1">
+                  Compacted under 20 tons of hydraulic pressure into
+                  precision-interlocking pavers ready for immediate
+                  installation.
+                </p>
+              </div>
+
+              <!-- Progress Bar -->
+              <div class="w-full max-w-md mt-5">
+                <div
+                  class="flex justify-between text-xs font-bold text-eco-tint mb-1"
+                >
+                  <span id="progressLabel">Stage Progress</span>
+                  <span id="progressPct">0%</span>
+                </div>
+                <div
+                  class="w-full h-2.5 bg-white/15 rounded-full overflow-hidden"
+                >
+                  <div
+                    id="stageProgressBar"
+                    class="h-full bg-eco-gold rounded-full transition-all duration-300"
+                    style="width: 0%"
+                  ></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Telemetry Gauges + Run Stage Button -->
+            <div class="grid grid-cols-3 gap-3 mb-5">
+              <div class="bg-white/10 rounded-xl p-3 text-center">
+                <span
+                  class="block text-[11px] uppercase tracking-wider text-eco-tint/80 font-bold"
+                  >Reactor Temp</span
+                >
+                <span
+                  id="gaugeTemp"
+                  class="font-display font-bold text-lg sm:text-xl text-eco-gold"
+                  >25 °C</span
+                >
+              </div>
+              <div class="bg-white/10 rounded-xl p-3 text-center">
+                <span
+                  class="block text-[11px] uppercase tracking-wider text-eco-tint/80 font-bold"
+                  >Hydraulic Load</span
+                >
+                <span
+                  id="gaugePressure"
+                  class="font-display font-bold text-lg sm:text-xl text-eco-gold"
+                  >0.0 Tons</span
+                >
+              </div>
+              <div class="bg-white/10 rounded-xl p-3 text-center">
+                <span
+                  class="block text-[11px] uppercase tracking-wider text-eco-tint/80 font-bold"
+                  >Mix Ratio</span
+                >
+                <span
+                  id="gaugeRatio"
+                  class="font-display font-bold text-lg sm:text-xl text-eco-gold"
+                  >100% Plastic</span
+                >
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <button
+                id="runSingleStepBtn"
+                class="bg-eco-gold hover:bg-eco-goldHover text-eco-dark font-extrabold text-sm px-5 py-3 rounded-xl shadow-md transition flex items-center gap-2 cursor-pointer"
+              >
+                <i class="fa-solid fa-gears"></i>
+                <span id="runSingleStepText">Run Step 1: Sort &amp; Shred</span>
+              </button>
+              <button
+                id="nextStepBtn"
+                class="bg-white/15 hover:bg-white/25 text-white font-bold text-sm px-4 py-3 rounded-xl transition cursor-pointer"
+              >
+                Next Step <i class="fa-solid fa-arrow-right ml-1"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Engineering Specifications Card -->
+          <div
+            class="lg:col-span-5 bg-eco-light rounded-2xl border border-eco-tint p-6 flex flex-col justify-between"
+          >
+            <div>
+              <span
+                id="specTag"
+                class="inline-block text-xs font-extrabold uppercase tracking-wider bg-eco-forest text-white px-3 py-1 rounded-lg"
+              >
+                Feedstock Preparation
+              </span>
+              <h3
+                id="specTitle"
+                class="font-display font-bold text-2xl text-eco-dark mt-3"
+              >
+                Step 1: Local Urban Waste Sorting
+              </h3>
+              <p
+                id="specDesc"
+                class="text-sm text-gray-700 mt-2 leading-relaxed"
+              >
+                EcoLife Action partners with municipal collectors across Kigali
+                to sort high-density polyethylene (HDPE), low-density
+                polyethylene (LDPE), and polypropylene (PP) from urban waste
+                streams, washing and shredding them into uniform flakes.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 my-6">
+              <div class="bg-white p-4 rounded-xl border border-eco-tint">
+                <span
+                  id="specMetric1Val"
+                  class="block font-display font-bold text-xl text-eco-forest"
+                  >HDPE / LDPE / PP</span
+                >
+                <span
+                  id="specMetric1Lbl"
+                  class="text-xs font-bold text-gray-500"
+                  >Target Polymer Grades</span
+                >
+              </div>
+              <div class="bg-white p-4 rounded-xl border border-eco-tint">
+                <span
+                  id="specMetric2Val"
+                  class="block font-display font-bold text-xl text-eco-forest"
+                  >8 mm Flakes</span
+                >
+                <span
+                  id="specMetric2Lbl"
+                  class="text-xs font-bold text-gray-500"
+                  >Shredded Particle Size</span
+                >
+              </div>
+              <div class="bg-white p-4 rounded-xl border border-eco-tint">
+                <span
+                  id="specMetric3Val"
+                  class="block font-display font-bold text-xl text-eco-forest"
+                  >99.2%</span
+                >
+                <span
+                  id="specMetric3Lbl"
+                  class="text-xs font-bold text-gray-500"
+                  >Polymer Purity Rate</span
+                >
+              </div>
+              <div class="bg-white p-4 rounded-xl border border-eco-tint">
+                <span
+                  id="specMetric4Val"
+                  class="block font-display font-bold text-xl text-eco-forest"
+                  >1.5 kg / Brick</span
+                >
+                <span
+                  id="specMetric4Lbl"
+                  class="text-xs font-bold text-gray-500"
+                  >Plastic Diverted Per Unit</span
+                >
+              </div>
+            </div>
+
+            <div class="bg-eco-tint/70 rounded-xl p-4 flex items-start gap-3">
+              <i
+                class="fa-solid fa-circle-check text-eco-forest text-lg mt-0.5"
+              ></i>
+              <p
+                id="specHighlight"
+                class="text-xs sm:text-sm font-semibold text-eco-dark"
+              >
+                Creates dignified green jobs for local waste sorters while
+                preventing plastic from clogging urban drainage channels.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: Interactive Batch Production & Environmental Impact Calculator -->
+      <section
+        class="bg-white rounded-2xl shadow-sm border border-eco-tint p-5 sm:p-8"
+      >
+        <div
+          class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6"
+        >
+          <div>
+            <span
+              class="text-xs font-extrabold uppercase tracking-widest text-eco-forest bg-eco-tint px-3 py-1 rounded-full"
+            >
+              Impact &amp; Yield Modeling
+            </span>
+            <h2
+              class="font-display font-bold text-2xl sm:text-3xl text-eco-dark mt-2"
+            >
+              Batch Production &amp; Environmental Impact Calculator
+            </h2>
+            <p class="text-sm sm:text-base text-gray-600 mt-1">
+              Slide to adjust collected plastic feedstock (kg) and see real-time
+              paving output and climate savings.
+            </p>
+          </div>
+          <div class="flex gap-2">
+            <button
+              type="button"
+              data-preset="150"
+              class="preset-btn text-xs font-extrabold px-3 py-2 rounded-lg bg-eco-light hover:bg-eco-tint text-eco-dark border border-eco-tint cursor-pointer"
+            >
+              150 kg (Micro-Batch)
+            </button>
+            <button
+              type="button"
+              data-preset="750"
+              class="preset-btn text-xs font-extrabold px-3 py-2 rounded-lg bg-eco-light hover:bg-eco-tint text-eco-dark border border-eco-tint cursor-pointer"
+            >
+              750 kg (Daily Shift)
+            </button>
+            <button
+              type="button"
+              data-preset="3000"
+              class="preset-btn text-xs font-extrabold px-3 py-2 rounded-lg bg-eco-light hover:bg-eco-tint text-eco-dark border border-eco-tint cursor-pointer"
+            >
+              3,000 kg (Weekly Run)
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Slider Control Panel -->
+          <div
+            class="lg:col-span-5 bg-eco-light p-6 rounded-2xl border border-eco-tint space-y-5"
+          >
+            <div class="flex items-center justify-between">
+              <label
+                for="wasteSlider"
+                class="font-bold text-eco-dark text-base"
+              >
+                Plastic Waste Feedstock
+              </label>
+              <span
+                id="wasteDisplay"
+                class="font-display font-bold text-2xl text-eco-forest bg-white px-3.5 py-1 rounded-xl border border-eco-tint shadow-xs"
+              >
+                600 kg
+              </span>
+            </div>
+
+            <input
+              type="range"
+              id="wasteSlider"
+              class="eco-slider"
+              min="30"
+              max="5000"
+              step="30"
+              value="600"
+            />
+
+            <div class="flex justify-between text-xs font-bold text-gray-500">
+              <span>30 kg (Pilot)</span>
+              <span>2,500 kg</span>
+              <span>5,000 kg (5 Tons)</span>
+            </div>
+
+            <div
+              class="pt-3 border-t border-eco-tint flex items-center justify-between text-sm"
+            >
+              <span class="font-semibold text-gray-600"
+                >Required River/Quarry Sand (70%):</span
+              >
+              <span id="sandDisplay" class="font-extrabold text-eco-dark"
+                >1,400 kg</span
+              >
+            </div>
+            <div class="flex items-center justify-between text-sm">
+              <span class="font-semibold text-gray-600"
+                >Total Composite Mass:</span
+              >
+              <span id="totalMassDisplay" class="font-extrabold text-eco-forest"
+                >2,000 kg</span
+              >
+            </div>
+          </div>
+
+          <!-- Output KPI Cards -->
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div
+              class="bg-gradient-to-b from-eco-forest to-eco-dark text-white rounded-2xl p-6 shadow-md flex flex-col justify-between"
+            >
+              <div
+                class="w-12 h-12 rounded-xl bg-eco-gold text-eco-dark flex items-center justify-center text-2xl mb-4"
+              >
+                <i class="fa-solid fa-cubes"></i>
+              </div>
+              <div>
+                <span
+                  id="bricksCount"
+                  class="block font-display font-bold text-3xl sm:text-4xl text-white"
+                  >400</span
+                >
+                <span class="block font-bold text-eco-gold text-sm mt-1"
+                  >Eco-Bricks Produced</span
+                >
+                <p class="text-xs text-eco-tint/80 mt-2">
+                  High-density 80mm interlocking paving blocks (1.5 kg plastic
+                  each).
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="bg-gradient-to-b from-eco-forest to-eco-dark text-white rounded-2xl p-6 shadow-md flex flex-col justify-between"
+            >
+              <div
+                class="w-12 h-12 rounded-xl bg-eco-gold text-eco-dark flex items-center justify-center text-2xl mb-4"
+              >
+                <i class="fa-solid fa-road"></i>
+              </div>
+              <div>
+                <span
+                  id="areaPaved"
+                  class="block font-display font-bold text-3xl sm:text-4xl text-white"
+                  >16.0 m²</span
+                >
+                <span class="block font-bold text-eco-gold text-sm mt-1"
+                  >Square Meters Paved</span
+                >
+                <p class="text-xs text-eco-tint/80 mt-2">
+                  Mortar-free pedestrian walkways, schoolyards, or parking bays
+                  (25 bricks/m²).
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="bg-gradient-to-b from-eco-forest to-eco-dark text-white rounded-2xl p-6 shadow-md flex flex-col justify-between"
+            >
+              <div
+                class="w-12 h-12 rounded-xl bg-eco-gold text-eco-dark flex items-center justify-center text-2xl mb-4"
+              >
+                <i class="fa-solid fa-leaf"></i>
+              </div>
+              <div>
+                <span
+                  id="co2Avoided"
+                  class="block font-display font-bold text-3xl sm:text-4xl text-white"
+                  >960 kg</span
+                >
+                <span class="block font-bold text-eco-gold text-sm mt-1"
+                  >CO₂ Emissions Avoided</span
+                >
+                <p class="text-xs text-eco-tint/80 mt-2">
+                  Eliminates Portland cement clinker emissions &amp; open
+                  plastic burning.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: Compressive Strength Lab Test (38 MPa vs 22 MPa) -->
+      <section
+        class="bg-white rounded-2xl shadow-sm border border-eco-tint p-5 sm:p-8"
+      >
+        <div
+          class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-eco-tint"
+        >
+          <div>
+            <span
+              class="text-xs font-extrabold uppercase tracking-widest text-eco-forest bg-eco-tint px-3 py-1 rounded-full"
+            >
+              Structural Engineering Benchmark
+            </span>
+            <h2
+              class="font-display font-bold text-2xl sm:text-3xl text-eco-dark mt-2"
+            >
+              Compressive Strength Lab Test: Eco-Brick vs. Concrete
+            </h2>
+            <p class="text-sm sm:text-base text-gray-600 mt-1">
+              Run a simulated hydraulic crush test up to 40 MPa to compare
+              structural failure points.
+            </p>
+          </div>
+          <button
+            id="runCrushTestBtn"
+            class="bg-eco-gold hover:bg-eco-goldHover text-eco-dark font-extrabold text-sm px-5 py-3 rounded-xl shadow transition flex items-center gap-2 cursor-pointer self-start md:self-auto"
+          >
+            <i class="fa-solid fa-weight-hanging"></i>
+            <span id="crushBtnText">Run Hydraulic Crush Test</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-6 items-center">
+          <!-- Interactive Load Bars -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="bg-eco-light p-5 rounded-2xl border border-eco-tint">
+              <div class="flex items-center justify-between mb-2">
+                <span
+                  class="text-xs font-extrabold uppercase tracking-wider text-gray-500"
+                  >Applied Hydraulic Load</span
+                >
+                <span
+                  id="appliedLoadVal"
+                  class="font-display font-bold text-2xl text-eco-dark"
+                  >0.0 MPa</span
+                >
+              </div>
+              <div class="w-full h-3 bg-gray-200 rounded-full overflow-hidden">
+                <div
+                  id="appliedLoadBar"
+                  class="h-full bg-eco-forest transition-all duration-150"
+                  style="width: 0%"
+                ></div>
+              </div>
+            </div>
+
+            <!-- Specimen A: Eco-Brick (38 MPa) -->
+            <div
+              class="p-5 rounded-2xl border-2 border-eco-forest bg-eco-tint/30"
+            >
+              <div
+                class="flex flex-wrap items-center justify-between gap-2 mb-2"
+              >
+                <div class="flex items-center gap-2.5">
+                  <span class="w-3.5 h-3.5 rounded-full bg-eco-forest"></span>
+                  <h3 class="font-display font-bold text-lg text-eco-dark">
+                    EcoLife Action Eco-Brick (Polymer-Sand)
+                  </h3>
+                </div>
+                <span
+                  id="ecoBrickStatus"
+                  class="text-xs font-extrabold px-3 py-1 rounded-full bg-eco-forest text-white"
+                >
+                  Rated: 38 MPa • Intact
+                </span>
+              </div>
+              <div
+                class="w-full h-7 bg-white rounded-xl border border-eco-tint overflow-hidden p-1"
+              >
+                <div
+                  id="ecoStrengthBar"
+                  class="h-full bg-gradient-to-r from-eco-forest to-eco-mid rounded-lg transition-all duration-200 flex items-center justify-end pr-2.5 text-xs font-extrabold text-white"
+                  style="width: 95%"
+                >
+                  38 MPa (+72.7% Stronger)
+                </div>
+              </div>
+              <p class="text-xs text-gray-600 mt-2 font-semibold">
+                Polymer matrix absorbs micro-impacts without brittle fracture;
+                &lt;0.5% water absorption.
+              </p>
+            </div>
+
+            <!-- Specimen B: Standard Concrete Block (22 MPa) -->
+            <div
+              id="concreteCard"
+              class="p-5 rounded-2xl border-2 border-gray-200 bg-gray-50 transition-colors"
+            >
+              <div
+                class="flex flex-wrap items-center justify-between gap-2 mb-2"
+              >
+                <div class="flex items-center gap-2.5">
+                  <span class="w-3.5 h-3.5 rounded-full bg-gray-500"></span>
+                  <h3 class="font-display font-bold text-lg text-gray-800">
+                    Standard Concrete Paving Block
+                  </h3>
+                </div>
+                <span
+                  id="concreteStatus"
+                  class="text-xs font-extrabold px-3 py-1 rounded-full bg-gray-200 text-gray-700"
+                >
+                  Rated: 22 MPa • Intact
+                </span>
+              </div>
+              <div
+                class="w-full h-7 bg-white rounded-xl border border-gray-200 overflow-hidden p-1"
+              >
+                <div
+                  id="concreteStrengthBar"
+                  class="h-full bg-gray-500 rounded-lg transition-all duration-200 flex items-center justify-end pr-2.5 text-xs font-extrabold text-white"
+                  style="width: 55%"
+                >
+                  22 MPa
+                </div>
+              </div>
+              <p class="text-xs text-gray-500 mt-2 font-semibold">
+                Prone to edge chipping, efflorescence, and freeze/thaw or
+                tropical storm micro-cracking.
+              </p>
+            </div>
+          </div>
+
+          <!-- Lab Takeaways Summary -->
+          <div
+            class="lg:col-span-5 bg-eco-dark text-white rounded-2xl p-6 space-y-5"
+          >
+            <h3 class="font-display font-bold text-xl text-eco-gold">
+              Why 38 MPa Matters in the Field
+            </h3>
+            <ul class="space-y-4 text-sm">
+              <li class="flex items-start gap-3">
+                <div
+                  class="w-8 h-8 rounded-lg bg-eco-gold/20 text-eco-gold flex items-center justify-center shrink-0 mt-0.5"
+                >
+                  <i class="fa-solid fa-truck-moving"></i>
+                </div>
+                <div>
+                  <strong class="block text-white"
+                    >Heavy Vehicular &amp; Commercial Load Ready</strong
+                  >
+                  <span class="text-eco-tint/80 text-xs"
+                    >Exceeds municipal road and logistics yard paving standards
+                    (30–35 MPa).</span
+                  >
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <div
+                  class="w-8 h-8 rounded-lg bg-eco-gold/20 text-eco-gold flex items-center justify-center shrink-0 mt-0.5"
+                >
+                  <i class="fa-solid fa-droplet-slash"></i>
+                </div>
+                <div>
+                  <strong class="block text-white"
+                    >Zero Water Seepage &amp; Erosion</strong
+                  >
+                  <span class="text-eco-tint/80 text-xs"
+                    >Hydrophobic polymer binder prevents moisture-induced
+                    crumbling during heavy rains.</span
+                  >
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <div
+                  class="w-8 h-8 rounded-lg bg-eco-gold/20 text-eco-gold flex items-center justify-center shrink-0 mt-0.5"
+                >
+                  <i class="fa-solid fa-coins"></i>
+                </div>
+                <div>
+                  <strong class="block text-white"
+                    >25% Lower Lifecycle Project Cost</strong
+                  >
+                  <span class="text-eco-tint/80 text-xs"
+                    >Interlocking geometry eliminates mortar beds and reduces
+                    replacement maintenance.</span
+                  >
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer
+      class="bg-eco-dark text-eco-tint/80 py-6 mt-12 border-t border-white/10"
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm"
+      >
+        <p class="font-bold text-white">
+          EcoLife Action — Eco-Brick Circular Construction Demo
+        </p>
+        <p>
+          Turning Plastic Waste Into Resilient Cities • 30% Recycled Plastic +
+          70% Sand = 38 MPa Strength
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // =========================================================
+      // 1. 3-STEP MANUFACTURING PIPELINE SIMULATOR
+      // =========================================================
+      const pipelineStages = [
+        {
+          badge: "STAGE 1 OF 3 • SORTING & SHREDDING",
+          btnText: "Run Step 1: Sort & Shred",
+          runningLabel: "Sorting HDPE/LDPE/PP & Shredding...",
+          doneLabel: "Clean 8mm Polymer Flakes Ready",
+          temp: "25 °C",
+          pressure: "0.0 Tons",
+          ratio: "100% Plastic",
+          tag: "Feedstock Preparation",
+          title: "Step 1: Local Urban Waste Sorting",
+          desc: "EcoLife Action partners with municipal collectors across Kigali to sort high-density polyethylene (HDPE), low-density polyethylene (LDPE), and polypropylene (PP) from urban waste streams, washing and shredding them into uniform flakes.",
+          metrics: [
+            { val: "HDPE / LDPE / PP", lbl: "Target Polymer Grades" },
+            { val: "8 mm Flakes", lbl: "Shredded Particle Size" },
+            { val: "99.2%", lbl: "Polymer Purity Rate" },
+            { val: "1.5 kg / Brick", lbl: "Plastic Diverted Per Unit" }
+          ],
+          highlight: "Creates dignified green jobs for local waste sorters while preventing plastic from clogging urban drainage channels."
+        },
+        {
+          badge: "STAGE 2 OF 3 • THERMAL FUSION",
+          btnText: "Run Step 2: Heat to 220°C & Mix",
+          runningLabel: "Melting Plastic at 220°C & Blending Sand...",
+          doneLabel: "Homogeneous 30:70 Composite Ready",
+          temp: "220 °C",
+          pressure: "1.5 Tons",
+          ratio: "30 : 70 Mix",
+          tag: "Thermal Compounding",
+          title: "Step 2: Thermal Fusion (220°C)",
+          desc: "Shredded plastic flakes enter an insulated thermal extruder heated to 220°C—safely below combustion temperatures to avoid toxic fumes—and blend with dried river or quarry sand in an exact 30:70 polymer-to-sand ratio.",
+          metrics: [
+            { val: "220 °C", lbl: "Controlled Melt Temp" },
+            { val: "30% : 70%", lbl: "Plastic-to-Sand Ratio" },
+            { val: "0% Cement", lbl: "Zero Clinker Required" },
+            { val: "12 Mins", lbl: "Batch Fusion Cycle" }
+          ],
+          highlight: "Replaces energy-intensive Portland cement completely, cutting production carbon emissions by over 40%."
+        },
+        {
+          badge: "STAGE 3 OF 3 • HYDRAULIC MOLDING",
+          btnText: "Run Step 3: 20-Ton Compression",
+          runningLabel: "Applying 20-Ton Hydraulic Compression...",
+          doneLabel: "38 MPa Interlocking Eco-Brick Demolded!",
+          temp: "45 °C (Cooled)",
+          pressure: "20.0 Tons",
+          ratio: "38 MPa Output",
+          tag: "Precision Forming",
+          title: "Step 3: 20-Ton Hydraulic Molding",
+          desc: "The molten polymer-sand matrix is dosed into precision steel interlocking molds and compressed under 20 tons of hydraulic pressure, followed by rapid water-bath cooling for immediate structural deployment.",
+          metrics: [
+            { val: "20 Tons", lbl: "Hydraulic Press Force" },
+            { val: "38 MPa", lbl: "Compressive Strength" },
+            { val: "< 0.5%", lbl: "Water Absorption" },
+            { val: "45 Secs", lbl: "Molding Cycle Time" }
+          ],
+          highlight: "Zero 28-day concrete curing wait—pavers reach full 38 MPa load-bearing strength the moment they cool."
+        }
+      ];
+
+      let activeStep = 0;
+      let pipelineBusy = false;
+
+      const stepCards = document.querySelectorAll('.step-card');
+      const stageBadge = document.getElementById('stageBadge');
+      const statusText = document.getElementById('statusText');
+      const stageProgressBar = document.getElementById('stageProgressBar');
+      const progressPct = document.getElementById('progressPct');
+      const progressLabel = document.getElementById('progressLabel');
+      const gaugeTemp = document.getElementById('gaugeTemp');
+      const gaugePressure = document.getElementById('gaugePressure');
+      const gaugeRatio = document.getElementById('gaugeRatio');
+      const runSingleStepBtn = document.getElementById('runSingleStepBtn');
+      const runSingleStepText = document.getElementById('runSingleStepText');
+
+      function selectStep(index) {
+        activeStep = index;
+        const data = pipelineStages[index];
+
+        // Update step cards styling
+        stepCards.forEach((card, idx) => {
+          if (idx === index) {
+            card.classList.remove('bg-eco-light', 'border-eco-tint');
+            card.classList.add('bg-eco-gold', 'border-eco-gold', 'shadow-md');
+          } else {
+            card.classList.add('bg-eco-light', 'border-eco-tint');
+            card.classList.remove('bg-eco-gold', 'border-eco-gold', 'shadow-md');
+          }
+        });
+
+        // Toggle visual containers
+        document.querySelectorAll('.stage-visual').forEach((el, idx) => {
+          el.classList.toggle('hidden', idx !== index);
+        });
+
+        // Reset progress & animations
+        stopAnimations();
+        stageProgressBar.style.width = '0%';
+        progressPct.textContent = '0%';
+        progressLabel.textContent = 'Stage Progress';
+        statusText.textContent = 'Standby — Ready to Run';
+
+        // Set initial telemetry for selected stage
+        stageBadge.textContent = data.badge;
+        runSingleStepText.textContent = data.btnText;
+        gaugeTemp.textContent = index === 1 ? '180 °C (Preheat)' : '25 °C';
+        gaugePressure.textContent = '0.0 Tons';
+        gaugeRatio.textContent = data.ratio;
+
+        // Update right-hand spec sheet
+        document.getElementById('specTag').textContent = data.tag;
+        document.getElementById('specTitle').textContent = data.title;
+        document.getElementById('specDesc').textContent = data.desc;
+        document.getElementById('specHighlight').textContent = data.highlight;
+        data.metrics.forEach((m, i) => {
+          document.getElementById(⁠ specMetric${i + 1}Val ⁠).textContent = m.val;
+          document.getElementById(⁠ specMetric${i + 1}Lbl ⁠).textContent = m.lbl;
+        });
+      }
+
+      function startAnimations(stepIdx) {
+        if (stepIdx === 0) {
+          document.getElementById('s1Icon2').classList.add('anim-spin');
+          document.getElementById('s1Icon1').classList.add('anim-float');
+          document.getElementById('s1Icon3').classList.add('anim-float');
+        } else if (stepIdx === 1) {
+          document.getElementById('s2Mixer').classList.add('anim-spin');
+        } else if (stepIdx === 2) {
+          document.getElementById('s3Ram').classList.add('anim-press');
+        }
+      }
+
+      function stopAnimations() {
+        document.getElementById('s1Icon2').classList.remove('anim-spin');
+        document.getElementById('s1Icon1').classList.remove('anim-float');
+        document.getElementById('s1Icon3').classList.remove('anim-float');
+        document.getElementById('s2Mixer').classList.remove('anim-spin');
+        document.getElementById('s3Ram').classList.remove('anim-press');
+      }
+
+      function executeStepSimulation(stepIdx, onComplete) {
+        if (pipelineBusy) return;
+        pipelineBusy = true;
+        const data = pipelineStages[stepIdx];
+
+        statusText.textContent = 'Active — Processing Batch';
+        progressLabel.textContent = data.runningLabel;
+        startAnimations(stepIdx);
+
+        let pct = 0;
+        const interval = setInterval(() => {
+          pct += 10;
+          stageProgressBar.style.width = ⁠ ${pct}% ⁠;
+          progressPct.textContent = ⁠ ${pct}% ⁠;
+
+          // Live telemetry ramp-up
+          if (stepIdx === 1) {
+            const currentTemp = Math.round(25 + (195 * (pct / 100)));
+            gaugeTemp.textContent = ⁠ ${currentTemp} °C ⁠;
+          } else if (stepIdx === 2) {
+            const currentPress = (20 * (pct / 100)).toFixed(1);
+            gaugePressure.textContent = ⁠ ${currentPress} Tons ⁠;
+          }
+
+          if (pct >= 100) {
+            clearInterval(interval);
+            stopAnimations();
+            gaugeTemp.textContent = data.temp;
+            gaugePressure.textContent = data.pressure;
+            statusText.textContent = 'Complete ✓';
+            progressLabel.textContent = data.doneLabel;
+            pipelineBusy = false;
+            if (onComplete) onComplete();
+          }
+        }, 140);
+      }
+
+      stepCards.forEach(card => {
+        card.addEventListener('click', () => {
+          if (!pipelineBusy) selectStep(Number(card.dataset.step));
+        });
+      });
+
+      runSingleStepBtn.addEventListener('click', () => {
+        executeStepSimulation(activeStep);
+      });
+
+      document.getElementById('nextStepBtn').addEventListener('click', () => {
+        if (!pipelineBusy) {
+          selectStep((activeStep + 1) % pipelineStages.length);
+        }
+      });
+
+      function runFullSequence() {
+        if (pipelineBusy) return;
+        selectStep(0);
+        executeStepSimulation(0, () => {
+          setTimeout(() => {
+            selectStep(1);
+            executeStepSimulation(1, () => {
+              setTimeout(() => {
+                selectStep(2);
+                executeStepSimulation(2);
+              }, 450);
+            });
+          }, 450);
+        });
+      }
+
+      document.getElementById('playFullDemoBtn').addEventListener('click', runFullSequence);
+      document.getElementById('headerRunBtn').addEventListener('click', runFullSequence);
+      document.getElementById('resetDemoBtn').addEventListener('click', () => {
+        if (!pipelineBusy) selectStep(0);
+      });
+
+      // =========================================================
+      // 2. BATCH PRODUCTION & ENVIRONMENTAL IMPACT CALCULATOR
+      // =========================================================
+      const wasteSlider = document.getElementById('wasteSlider');
+      const wasteDisplay = document.getElementById('wasteDisplay');
+      const sandDisplay = document.getElementById('sandDisplay');
+      const totalMassDisplay = document.getElementById('totalMassDisplay');
+      const bricksCount = document.getElementById('bricksCount');
+      const areaPaved = document.getElementById('areaPaved');
+      const co2Avoided = document.getElementById('co2Avoided');
+
+      function updateCalculator(plasticKg) {
+        // 30% plastic : 70% sand ratio => sand = plastic * (70/30)
+        const sandKg = Math.round(plasticKg * (70 / 30));
+        const totalKg = plasticKg + sandKg;
+        // 1.5 kg plastic per Eco-Brick (5.0 kg total brick weight)
+        const bricks = Math.round(plasticKg / 1.5);
+        // 25 interlocking Eco-Bricks cover 1 square meter
+        const area = (bricks / 25).toFixed(1);
+        // ~1.6 kg CO2e avoided per kg of plastic diverted & cement replaced
+        const co2 = Math.round(plasticKg * 1.6);
+
+        wasteDisplay.textContent = ⁠ ${plasticKg.toLocaleString()} kg ⁠;
+        sandDisplay.textContent = ⁠ ${sandKg.toLocaleString()} kg ⁠;
+        totalMassDisplay.textContent = ⁠ ${totalKg.toLocaleString()} kg ⁠;
+        bricksCount.textContent = bricks.toLocaleString();
+        areaPaved.textContent = ⁠ ${area} m² ⁠;
+        co2Avoided.textContent = ⁠ ${co2.toLocaleString()} kg ⁠;
+      }
+
+      wasteSlider.addEventListener('input', (e) => {
+        updateCalculator(Number(e.target.value));
+      });
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = Number(btn.dataset.preset);
+          wasteSlider.value = val;
+          updateCalculator(val);
+        });
+      });
+
+      // =========================================================
+      // 3. COMPRESSIVE STRENGTH LAB TEST (38 MPa vs 22 MPa)
+      // =========================================================
+      const runCrushTestBtn = document.getElementById('runCrushTestBtn');
+      const crushBtnText = document.getElementById('crushBtnText');
+      const appliedLoadVal = document.getElementById('appliedLoadVal');
+      const appliedLoadBar = document.getElementById('appliedLoadBar');
+      const ecoStrengthBar = document.getElementById('ecoStrengthBar');
+      const ecoBrickStatus = document.getElementById('ecoBrickStatus');
+      const concreteStrengthBar = document.getElementById('concreteStrengthBar');
+      const concreteStatus = document.getElementById('concreteStatus');
+      const concreteCard = document.getElementById('concreteCard');
+
+      let crushRunning = false;
+
+      runCrushTestBtn.addEventListener('click', () => {
+        if (crushRunning) return;
+        crushRunning = true;
+        crushBtnText.textContent = 'Testing Load...';
+
+        // Reset bars to 0 MPa
+        let currentMPa = 0;
+        const maxScaleMPa = 40;
+        concreteCard.classList.remove('border-red-400', 'bg-red-50');
+        concreteCard.classList.add('border-gray-200', 'bg-gray-50');
+        concreteStrengthBar.classList.remove('bg-red-600');
+        concreteStrengthBar.classList.add('bg-gray-500');
+        concreteStatus.textContent = 'Testing...';
+        concreteStatus.className = 'text-xs font-extrabold px-3 py-1 rounded-full bg-gray-200 text-gray-700';
+        ecoBrickStatus.textContent = 'Testing...';
+
+        const timer = setInterval(() => {
+          currentMPa += 1;
+          const pct = Math.min((currentMPa / maxScaleMPa) * 100, 100);
+          appliedLoadVal.textContent = ⁠ ${currentMPa.toFixed(1)} MPa ⁠;
+          appliedLoadBar.style.width = ⁠ ${pct}% ⁠;
+
+          // Update Eco-Brick bar up to its 38 MPa rating
+          const ecoCap = Math.min(currentMPa, 38);
+          ecoStrengthBar.style.width = ⁠ ${(ecoCap / maxScaleMPa) * 100}% ⁠;
+          ecoStrengthBar.textContent = ⁠ ${ecoCap} MPa ⁠;
+
+          // Update Concrete bar up to its 22 MPa failure threshold
+          if (currentMPa <= 22) {
+            concreteStrengthBar.style.width = ⁠ ${(currentMPa / maxScaleMPa) * 100}% ⁠;
+            concreteStrengthBar.textContent = ⁠ ${currentMPa} MPa ⁠;
+          } else if (currentMPa === 23) {
+            concreteCard.classList.remove('border-gray-200', 'bg-gray-50');
+            concreteCard.classList.add('border-red-400', 'bg-red-50');
+            concreteStrengthBar.classList.remove('bg-gray-500');
+            concreteStrengthBar.classList.add('bg-red-600');
+            concreteStrengthBar.textContent = '22 MPa (FRACTURED)';
+            concreteStatus.textContent = 'Failed at 22 MPa ✕';
+            concreteStatus.className = 'text-xs font-extrabold px-3 py-1 rounded-full bg-red-600 text-white';
+          }
+
+          if (currentMPa >= 38) {
+            clearInterval(timer);
+            ecoStrengthBar.textContent = '38 MPa (PASSED ✓)';
+            ecoBrickStatus.textContent = 'Passed 38 MPa (+72.7%) ✓';
+            crushBtnText.textContent = 'Re-Run Hydraulic Crush Test';
+            crushRunning = false;
+          }
+        }, 75);
+      });
+
+      // Initialize default states
+      selectStep(0);
+      updateCalculator(600);
+    </script>
+  </body>
+</html>
